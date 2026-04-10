@@ -1,0 +1,19 @@
+{
+  "hosting": [
+    {
+      "site": "digital-sanjeevani",
+      "public": "digital-sanjeevani/dist",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ]
+    }
+  ]
+}

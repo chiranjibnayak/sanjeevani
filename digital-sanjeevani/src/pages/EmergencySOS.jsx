@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Siren, Phone, MapPin, Share2, Shield } from 'lucide-react'
 import ConfirmModal from '../components/ConfirmModal'
+import MapplsMap from '../components/MapplsMap'
 import { hospitals, emergencyContacts } from '../utils/mockData'
 
 export default function EmergencySOS() {
@@ -70,15 +71,12 @@ export default function EmergencySOS() {
 
       <div className="sos-map-section">
         <h3>Nearby Emergency Services</h3>
-        <div className="map-placeholder">
-          <div className="map-visual">
-            {location && <div className="map-user-marker">📍 You</div>}
-            {hospitals.map(h => (
-              <div key={h.id} className="map-marker" style={{ left: `${20 + h.id * 25}%`, top: `${30 + h.id * 15}%` }}>
-                🏥 {h.name}<br /><small>{h.distance}</small>
-              </div>
-            ))}
-          </div>
+        <div className="map-placeholder" style={{ padding: 0, overflow: 'hidden' }}>
+          <MapplsMap 
+            center={location || { lat: 28.6139, lng: 77.2090 }} 
+            markers={hospitals} 
+            id="sos-mappls-map"
+          />
         </div>
       </div>
 

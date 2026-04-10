@@ -1,0 +1,48 @@
+query ListAllDoctorProfiles @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it only lists doctor profiles.") {
+  doctorProfiles {
+    id
+    specialization
+    consultationFee
+    bio
+    user {
+      displayName
+      email
+    }
+  }
+}
+
+query GetMyAppointments @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as it filters by their UID.") {
+  appointments(where: {patient: {id_expr: "auth.uid"}}) {
+    id
+    appointmentDate
+    appointmentTime
+    status
+    doctorProfile {
+      user {
+        displayName
+      }
+      specialization
+    }
+    patientNotes
+  }
+}
+
+mutation CreateAppointment($doctorProfileId: UUID!, $appointmentDate: Date!, $appointmentTime: String!, $patientNotes: String) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as it relates to their own appointments.") {
+  appointment_insert(data: {
+    doctorProfileId: $doctorProfileId,
+    appointmentDate: $appointmentDate,
+    appointmentTime: $appointmentTime,
+    status: "Scheduled",
+    patientId_expr: "auth.uid",
+    patientNotes: $patientNotes
+  })
+}
+
+mutation UpdatePatientRecordMedicalHistory($medicalHistorySummary: String!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as it updates their own patient record.") {
+  patientRecord_update(
+    key: {user: {id_expr: "auth.uid"}},
+    data: {
+      medicalHistorySummary: $medicalHistorySummary
+    }
+  )
+}

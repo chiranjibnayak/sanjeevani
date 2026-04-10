@@ -1,0 +1,50 @@
+type User @table {
+  displayName: String!
+  email: String!
+  role: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  address: String
+  dateOfBirth: Date
+  gender: String
+}
+
+type DoctorProfile @table {
+  user: User!
+  specialization: String!
+  licenseNumber: String!
+  consultationFee: Float!
+  availableDays: [String]
+  bio: String
+  experienceYears: Int
+}
+
+type PatientRecord @table {
+  user: User!
+  bloodGroup: String!
+  medicalHistorySummary: String!
+  allergies: [String]
+  currentMedications: String
+  emergencyContactName: String
+  emergencyContactNumber: String
+}
+
+type Appointment @table {
+  patient: User!
+  doctorProfile: DoctorProfile!
+  appointmentDate: Date!
+  appointmentTime: String!
+  status: String!
+  patientNotes: String
+  doctorNotes: String
+}
+
+type Consultation @table {
+  appointment: Appointment!
+  diagnosis: String!
+  consultationSummary: String!
+  consultationDate: Date!
+  prescriptionDetails: String
+  followUpRequired: Boolean
+  recommendations: String
+}

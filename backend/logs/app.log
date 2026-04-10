@@ -1,0 +1,52 @@
+2026-04-10 21:12:41,654 [INFO] database.schema: ✅ Database schema initialized successfully
+2026-04-10 21:12:41,664 [INFO] database.seed: Database already seeded, skipping.
+2026-04-10 21:12:44,930 [INFO] sanjeevani: 
+╔══════════════════════════════════════════════════════════╗
+║         🩺 Digital Sanjeevani Backend Starting           ║
+║                                                          ║
+║  Mode:     🔓 DEMO MODE                                  ║
+║  Server:   http://localhost:5000                         ║
+║  Swagger:  http://localhost:5000/apidocs/                ║
+║  Health:   http://localhost:5000/api/health              ║
+║                                                          ║
+║  Demo accounts:                                          ║
+║    patient@demo.com | asha@demo.com | doctor@demo.com    ║
+╚══════════════════════════════════════════════════════════╝
+
+2026-04-10 21:12:44,991 [INFO] werkzeug:  * Restarting with stat
+2026-04-10 21:12:46,350 [INFO] database.schema: ✅ Database schema initialized successfully
+2026-04-10 21:12:46,357 [INFO] database.seed: Database already seeded, skipping.
+2026-04-10 21:12:47,008 [INFO] sanjeevani: 
+╔══════════════════════════════════════════════════════════╗
+║         🩺 Digital Sanjeevani Backend Starting           ║
+║                                                          ║
+║  Mode:     🔓 DEMO MODE                                  ║
+║  Server:   http://localhost:5000                         ║
+║  Swagger:  http://localhost:5000/apidocs/                ║
+║  Health:   http://localhost:5000/api/health              ║
+║                                                          ║
+║  Demo accounts:                                          ║
+║    patient@demo.com | asha@demo.com | doctor@demo.com    ║
+╚══════════════════════════════════════════════════════════╝
+
+2026-04-10 21:12:47,021 [WARNING] werkzeug:  * Debugger is active!
+2026-04-10 21:12:47,036 [INFO] werkzeug:  * Debugger PIN: 962-383-221
+2026-04-10 21:23:33,138 [INFO] werkzeug:  * Detected change in 'C:\\Users\\lokes\\Downloads\\PS\\backend\\auth\\middleware.py', reloading
+2026-04-10 21:23:33,457 [INFO] werkzeug:  * Restarting with stat
+2026-04-10 21:23:35,035 [INFO] database.schema: ✅ Database schema initialized successfully
+2026-04-10 21:23:35,044 [INFO] database.seed: Database already seeded, skipping.
+2026-04-10 21:23:35,943 [INFO] sanjeevani: 
+╔══════════════════════════════════════════════════════════╗
+║         🩺 Digital Sanjeevani Backend Starting           ║
+║                                                          ║
+║  Mode:     🔓 DEMO MODE                                  ║
+║  Server:   http://localhost:5000                         ║
+║  Swagger:  http://localhost:5000/apidocs/                ║
+║  Health:   http://localhost:5000/api/health              ║
+║                                                          ║
+║  Demo accounts:                                          ║
+║    patient@demo.com | asha@demo.com | doctor@demo.com    ║
+╚══════════════════════════════════════════════════════════╝
+
+2026-04-10 21:23:35,960 [WARNING] werkzeug:  * Debugger is active!
+2026-04-10 21:23:35,967 [INFO] werkzeug:  * Debugger PIN: 962-383-221

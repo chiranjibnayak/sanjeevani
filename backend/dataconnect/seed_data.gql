@@ -1,0 +1,59 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This is a seed data mutation and will only be run by an authenticated admin.") {
+  user_insertMany(data: [
+    {
+      id: "c4d34e6c-e407-42f5-93c6-e69c0d29d8a3",
+      displayName: "Dr. Alice Smith",
+      email: "alice.smith@example.com",
+      role: "doctor",
+      createdAt: "2023-01-15T10:00:00Z",
+      phoneNumber: "+15551234567",
+      address: "123 Health Ave, Medicville",
+      dateOfBirth: "1978-05-20",
+      gender: "Female"
+    },
+    {
+      id: "f8c9b3a7-1e5c-4d2a-8b0f-1a2e3d4c5b6a",
+      displayName: "Bob Johnson",
+      email: "bob.johnson@example.com",
+      role: "patient",
+      createdAt: "2023-01-20T11:30:00Z",
+      phoneNumber: "+15559876543",
+      address: "456 Wellness Rd, Caretown",
+      dateOfBirth: "1990-11-01",
+      gender: "Male"
+    }
+  ])
+  doctorProfile_insertMany(data: [
+    {
+      userId: "c4d34e6c-e407-42f5-93c6-e69c0d29d8a3",
+      specialization: "Cardiology",
+      licenseNumber: "DR12345",
+      consultationFee: 150.00,
+      availableDays: ["Monday", "Wednesday", "Friday"],
+      bio: "Experienced cardiologist with a passion for patient care.",
+      experienceYears: 15
+    }
+  ])
+  patientRecord_insertMany(data: [
+    {
+      userId: "f8c9b3a7-1e5c-4d2a-8b0f-1a2e3d4c5b6a",
+      bloodGroup: "A+",
+      medicalHistorySummary: "No significant medical history.",
+      allergies: ["Penicillin"],
+      currentMedications: "None",
+      emergencyContactName: "Jane Johnson",
+      emergencyContactNumber: "+15551112222"
+    }
+  ])
+  appointment_insertMany(data: [
+    {
+      patientId: "f8c9b3a7-1e5c-4d2a-8b0f-1a2e3d4c5b6a",
+      doctorProfileId: "36733271-9c6a-4934-9d66-02e071725b87", # This ID needs to be determined after the doctorProfile_insertMany
+      appointmentDate: "2024-03-10",
+      appointmentTime: "14:00",
+      status: "Scheduled",
+      patientNotes: "Regular check-up",
+      doctorNotes: "Needs follow-up in 6 months"
+    }
+  ])
+}
